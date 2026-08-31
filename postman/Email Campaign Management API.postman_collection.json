@@ -1,0 +1,198 @@
+{
+  "info": {
+    "_postman_id": "d5b5506f-2807-42f5-95d4-6c533d38c201",
+    "name": "Email Campaign Management API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "29203221"
+  },
+  "item": [
+    {
+      "name": "Create Campaign",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"name\": \"Winter Swale2\",\r\n  \"subject\": \"Winter Discount\",\r\n  \"senderEmail\": \"marketing@example.com\",\r\n  \"content\": \"Winter sale is live!\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/campaigns",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "campaigns"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add Recipients",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"recipients\": [\r\n    {\r\n      \"name\": \"User One\",\r\n      \"email\": \"testuser100@gmail.com\"\r\n    },\r\n    {\r\n      \"name\": \"User Two\",\r\n      \"email\": \"testuser100@gmail.com\"\r\n    }\r\n  ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/campaigns/1/recipients",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "campaigns",
+            "1",
+            "recipients"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "List All Campaigns",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/campaigns",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "campaigns"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Campaign",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"recipients\": [\r\n    {\r\n      \"name\": \"Rahul\",\r\n      \"email\": \"rahul@gmail.com\"\r\n    },\r\n    {\r\n      \"name\": \"Amit\",\r\n      \"email\": \"amit@gmail.com\"\r\n    },\r\n    {\r\n      \"name\": \"Priya\",\r\n      \"email\": \"priya@gmail.com\"\r\n    }\r\n  ]\r\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/campaigns/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "campaigns",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Schedule Campaign",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"scheduledAt\": \"2026-08-30T10:00:00\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/campaigns/1/schedule",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "campaigns",
+            "1",
+            "schedule"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Process Campaign",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/campaigns/process?campaignId=1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "campaigns",
+            "process"
+          ],
+          "query": [
+            {
+              "key": "campaignId",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Statistics",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/campaigns/1/statistics",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "campaigns",
+            "1",
+            "statistics"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
